@@ -16,7 +16,11 @@ export async function POST(
       })
       .append("products", [
         {
-          _type: "orderItem",
+          _key:
+            crypto.randomUUID(),
+
+          _type:
+            "orderItem",
 
           productName:
             body.productName,
