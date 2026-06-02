@@ -278,15 +278,6 @@ export default async function OrderDetailPage({
   {item.productName}
 </div>
 
-<div className="text-xs text-red-500">
-  key: {String(item._key)}
-</div>
-                      <div className="text-xs text-red-500">
-
-  {item._key}
-
-</div>
-
                       {item.note && (
                         <div className="mt-1 text-sm text-gray-500">
                           {item.note}
