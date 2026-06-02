@@ -4,6 +4,7 @@ import { ORDER_DETAIL_QUERY } from "@/lib/queries/orders";
 import { UpdateStage } from "@/components/orders/update-stage";
 import { UpdateProductionStatus } from "@/components/orders/update-production-status";
 import { AddProductModal } from "@/components/orders/add-product-modal";
+import { DeleteProductButton } from "@/components/orders/delete-product-button";
 
 interface Props {
   params: Promise<{
@@ -295,22 +296,29 @@ export default async function OrderDetailPage({
 
                     <div className="text-right">
 
-                      <div className="font-semibold">
-                        {item.quantity}
-                      </div>
+<div className="font-semibold">
+  {item.quantity}
+</div>
 
-                      {item.unitPrice && (
-                        <div className="text-sm font-medium text-green-600">
-                          {(
-                            item.quantity *
-                            item.unitPrice
-                          ).toLocaleString(
-                            "vi-VN"
-                          )} đ
-                        </div>
-                      )}
+{item.unitPrice && (
+  <div className="text-sm font-medium text-green-600">
+    {(
+      item.quantity *
+      item.unitPrice
+    ).toLocaleString(
+      "vi-VN"
+    )} đ
+  </div>
+)}
 
-                    </div>
+<div className="mt-2">
+  <DeleteProductButton
+    orderId={order._id}
+    productKey={item._key}
+  />
+</div>
+
+</div>
 
                   </div>
                 )

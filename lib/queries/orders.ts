@@ -76,6 +76,7 @@ export const ORDER_DETAIL_QUERY = `
   },
 
   products[]{
+    _key,
     productName,
     quantity,
     unitPrice,
