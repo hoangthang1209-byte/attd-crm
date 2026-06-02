@@ -9,34 +9,31 @@ export async function POST(
     const body =
       await request.json();
 
-    const result =
-      await writeClient
-        .patch(body.orderId)
-        .setIfMissing({
-          products: [],
-        })
-        .append("products", [
-          {
-            _type: "orderItem",
+    await writeClient
+      .patch(body.orderId)
+      .setIfMissing({
+        products: [],
+      })
+      .append("products", [
+        {
+          _type: "orderItem",
 
-            productName:
-              body.productName,
+          productName:
+            body.productName,
 
-            quantity: Number(
-              body.quantity
-            ),
+          quantity: Number(
+            body.quantity
+          ),
 
-            unitPrice: Number(
-              body.unitPrice
-            ),
-          },
-        ])
-        .commit();
+          unitPrice: Number(
+            body.unitPrice
+          ),
 
-    console.log(
-      "UPDATED ORDER:",
-      result
-    );
+          note:
+            body.note || "",
+        },
+      ])
+      .commit();
 
     return NextResponse.json({
       success: true,

@@ -3,7 +3,7 @@ import { ORDER_DETAIL_QUERY } from "@/lib/queries/orders";
 
 import { UpdateStage } from "@/components/orders/update-stage";
 import { UpdateProductionStatus } from "@/components/orders/update-production-status";
-import { AddProductButton } from "@/components/orders/add-product-button";
+import { AddProductModal } from "@/components/orders/add-product-modal";
 
 interface Props {
   params: Promise<{
@@ -96,7 +96,7 @@ export default async function OrderDetailPage({
 
           </div>
 
-          <AddProductButton
+          <AddProductModal
             orderId={order._id}
           />
 
@@ -246,7 +246,7 @@ export default async function OrderDetailPage({
               Products
             </h2>
 
-            <AddProductButton
+            <AddProductModal
               orderId={order._id}
             />
 
