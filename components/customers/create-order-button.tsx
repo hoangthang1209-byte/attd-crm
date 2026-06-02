@@ -51,17 +51,9 @@ export function CreateOrderButton({
         `Created ${data.orderCode}`
       );
 
-      router.push(
-        `/orders/${data.orderId}`
-      );
+      router.push("/orders");
 
       router.refresh();
-    } catch (error) {
-      console.error(error);
-
-      alert(
-        "Cannot create order"
-      );
     } finally {
       setLoading(false);
     }
@@ -78,8 +70,6 @@ export function CreateOrderButton({
         py-2
         text-white
         hover:bg-blue-700
-        disabled:cursor-not-allowed
-        disabled:opacity-50
       "
     >
       {loading
