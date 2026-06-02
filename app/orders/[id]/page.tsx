@@ -5,6 +5,7 @@ import { UpdateStage } from "@/components/orders/update-stage";
 import { UpdateProductionStatus } from "@/components/orders/update-production-status";
 import { AddProductModal } from "@/components/orders/add-product-modal";
 import { DeleteProductButton } from "@/components/orders/delete-product-button";
+import { EditProductModal } from "@/components/orders/edit-product-modal";
 
 interface Props {
   params: Promise<{
@@ -311,11 +312,22 @@ export default async function OrderDetailPage({
   </div>
 )}
 
-<div className="mt-2">
+<div className="mt-2 flex justify-end gap-3">
+
+  <EditProductModal
+    orderId={order._id}
+    productKey={item._key}
+    productName={item.productName}
+    quantity={item.quantity}
+    unitPrice={item.unitPrice}
+    note={item.note}
+  />
+
   <DeleteProductButton
     orderId={order._id}
     productKey={item._key}
   />
+
 </div>
 
 </div>

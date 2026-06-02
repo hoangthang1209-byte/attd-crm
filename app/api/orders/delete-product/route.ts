@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { client } from "@/lib/sanity/client";
 import { writeClient } from "@/lib/sanity/write-client";
 
 export async function POST(
@@ -11,11 +12,60 @@ export async function POST(
       productKey,
     } = await request.json();
 
+    const order =
+      await client.fetch(
+        `
+        *[
+          _type=="order" &&
+          _id==$orderId
+        ][0]{
+          products
+        }
+        `,
+        {
+          orderId,
+        }
+      );
+
+    const products =
+      order.products.filter(
+        (item: any) =>
+          item._key !==
+          productKey
+      );
+
+    const totalQuantity =
+      products.reduce(
+        (
+          sum: number,
+          item: any
+        ) =>
+          sum +
+          (item.quantity || 0),
+        0
+      );
+
+    const orderValue =
+      products.reduce(
+        (
+          sum: number,
+          item: any
+        ) =>
+          sum +
+          (item.quantity || 0) *
+            (item.unitPrice || 0),
+        0
+      );
+
     await writeClient
       .patch(orderId)
-      .unset([
-        `products[_key=="${productKey}"]`,
-      ])
+      .set({
+        products,
+
+        totalQuantity,
+
+        orderValue,
+      })
       .commit();
 
     return NextResponse.json({

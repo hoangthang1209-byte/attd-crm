@@ -1,29 +1,35 @@
-export const DASHBOARD_STATS_QUERY = `
+export const DASHBOARD_QUERY = `
 {
-  "leadCount": count(*[_type == "lead"]),
+  "totalLeads":
+    count(*[_type=="lead"]),
 
-  "customerCount": count(*[_type == "customer"]),
+  "totalCustomers":
+    count(*[_type=="customer"]),
 
-  "orderCount": count(*[_type == "order"]),
+  "totalOrders":
+    count(*[_type=="order"]),
 
-  "productionCount": count(
-    *[
-      _type == "order" &&
-      productionStatus != "completed"
-    ]
-  ),
+  "quotedOrders":
+    count(*[
+      _type=="order" &&
+      stage=="quoted"
+    ]),
 
-  "wonOrders": *[
-    _type == "order" &&
-    stage == "won"
-  ]{
-    orderValue
-  },
+  "productionOrders":
+    count(*[
+      _type=="order" &&
+      productionStatus=="production"
+    ]),
 
-  "allOrders": *[
-    _type == "order"
-  ]{
-    orderValue
-  }
+  "completedOrders":
+    count(*[
+      _type=="order" &&
+      productionStatus=="completed"
+    ]),
+
+  "pipelineValue":
+    math::sum(
+      *[_type=="order"].orderValue
+    )
 }
 `;
